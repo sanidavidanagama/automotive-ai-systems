@@ -5,18 +5,14 @@ from skfuzzy import control as ctrl
 import time
 import os
 
-# ==========================================
-# Fuzzy Logic AMT Anomaly Detection System
-# ==========================================
-# Uses fuzzy membership functions and rules
-# to detect anomaly severity and recommend
-# correction actions with gradual transitions
-# between severity levels.
+# ========== Fuzzy Logic AMT Anomaly Detection System ==========
+"""
+Uses fuzzy membership functions and rules to detect anomaly 
+severity and recommend correction actions with gradual 
+transitions between severity levels.
+"""
 
-# ==========================================
-# Step 1 - Define Universe of Discourse
-# (the range of possible values for each variable)
-# ==========================================
+# ========== Define Universe of Discourse and Variables ==========
 
 # Input variables
 delay     = ctrl.Antecedent(np.arange(60, 201, 1),  'delay')
@@ -27,10 +23,7 @@ rpm       = ctrl.Antecedent(np.arange(30, 215, 1),  'rpm')
 # Output variable - severity score (0=Normal, 5=Moderate, 10=Severe)
 severity_score = ctrl.Consequent(np.arange(0, 11, 0.1), 'severity_score')
 
-# ==========================================
-# Step 2 - Define Membership Functions
-# (how much does each value belong to each category)
-# ==========================================
+# ========== Define Fuzzy Membership Functions ==========
 
 # Gear Engagement Delay membership functions
 delay['normal']   = fuzz.trimf(delay.universe,   [60, 60, 110])
@@ -57,9 +50,7 @@ severity_score['normal']   = fuzz.trimf(severity_score.universe, [0, 0, 4])
 severity_score['moderate'] = fuzz.trimf(severity_score.universe, [3, 5, 7])
 severity_score['severe']   = fuzz.trimf(severity_score.universe, [6, 10, 10])
 
-# ==========================================
-# Step 3 - Define Fuzzy Rules
-# ==========================================
+# ========== Define Fuzzy Rules ==========
 
 rules = [
     # Normal rules
@@ -85,9 +76,7 @@ rules = [
 severity_ctrl   = ctrl.ControlSystem(rules)
 severity_sim    = ctrl.ControlSystemSimulation(severity_ctrl)
 
-# ==========================================
-# Step 4 - Defuzzification and Action Selection
-# ==========================================
+# ========== Defuzzification and Action Selection ==========
 
 def get_severity_label(score):
     """
@@ -176,9 +165,7 @@ def fuzzy_system(delay_val, temp_val, torque_val, rpm_val):
     return severity, action, score
 
 
-# ==========================================
-# Evaluate on Dataset
-# ==========================================
+# ========== Evaluate on Dataset ==========
 
 def evaluate(df):
     """
@@ -259,9 +246,7 @@ def print_metrics(results_df, inference_times):
     }
 
 
-# ==========================================
-# Main
-# ==========================================
+# ========== Main ==========
 
 def main():
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
