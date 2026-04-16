@@ -1,0 +1,492 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:automotive="http://www.rgu.ac.uk/ontologies/automotive#"
+>
+
+<!-- OWL Header Example -->
+<owl:Ontology rdf:about="http://www.rgu.ac.uk/ontologies/automotive">
+<dc:title>Automotive Ontology</dc:title>
+<dc:description>Automotive Ontology for representing automotive knowledge</dc:description>
+</owl:Ontology>
+
+<!-- Define the object properties -->
+<owl:ObjectProperty rdf:about="http://www.rgu.ac.uk/ontologies/automotive#produces"/>
+<owl:ObjectProperty rdf:about="http://www.rgu.ac.uk/ontologies/automotive#mustComplyWith"/>
+<owl:ObjectProperty rdf:about="http://www.rgu.ac.uk/ontologies/automotive#tests"/>
+<owl:ObjectProperty rdf:about="http://www.rgu.ac.uk/ontologies/automotive#appliesTo"/>
+<owl:ObjectProperty rdf:about="http://www.rgu.ac.uk/ontologies/automotive#governs"/>
+<owl:ObjectProperty rdf:about="http://www.rgu.ac.uk/ontologies/automotive#detects"/>
+
+<!-- Define the data properties -->
+<owl:DatatypeProperty rdf:about="http://www.rgu.ac.uk/ontologies/automotive#hasStandardCode"/>
+<owl:DatatypeProperty rdf:about="http://www.rgu.ac.uk/ontologies/automotive#hasMaintenanceIntervalKm"/>
+<owl:DatatypeProperty rdf:about="http://www.rgu.ac.uk/ontologies/automotive#hasDefectThreshold"/>
+
+
+
+<!-- OWL Class Definitions -->
+<!-- OWL Class Definition - VehicleComponent -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#VehicleComponent">
+    <rdfs:label>VehicleComponent</rdfs:label>
+    <rdfs:comment>The class of all vehicle components.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Class Definition - ManufacturingProcess  -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#ManufacturingProcess">
+    <rdfs:label>ManufacturingProcess</rdfs:label>
+    <rdfs:comment>The class of all manufacturing processes.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Class Definition - QAProcedure  -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#QAProcedure">
+    <rdfs:label>QAProcedure</rdfs:label>
+    <rdfs:comment>The class of all quality assurance procedures.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Class Definition - ComplianceRegulation  -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#ComplianceRegulation">
+    <rdfs:label>ComplianceRegulation</rdfs:label>
+    <rdfs:comment>The class of all compliance regulations.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Class Definition - SecurityAndMaintenance  -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#SecurityAndMaintenance">
+    <rdfs:label>SecurityAndMaintenance</rdfs:label>
+    <rdfs:comment>The class of all security and maintenance procedures.</rdfs:comment>
+</owl:Class>
+
+
+
+<!-- OWL Subclass Definitions -->
+
+<!-- OWL Subclass Definitions of VehicleComponent -->
+<!-- OWL Subclass Definition - Engine -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#Engine">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#VehicleComponent"/>
+    <rdfs:label>Engine</rdfs:label>
+    <rdfs:comment>The class of all engines.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Subclass Definition - Braking System -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#BrakingSystem">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#VehicleComponent"/>
+    <rdfs:label>Braking System</rdfs:label>
+    <rdfs:comment>The class of all braking systems.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Subclass Definition - Electrical Unit -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#ElectricalUnit">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#VehicleComponent"/>
+    <rdfs:label>Electrical Unit</rdfs:label>
+    <rdfs:comment>The class of all electrical units.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Subclass Definition - Suspension System -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#SuspensionSystem">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#VehicleComponent"/>
+    <rdfs:label>Suspension System</rdfs:label>
+    <rdfs:comment>The class of all suspension systems.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Subclass Definition - DrivetrainSystem -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#DrivetrainSystem">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#VehicleComponent"/>
+    <rdfs:label>Drivetrain System</rdfs:label>
+    <rdfs:comment>The class of all drivetrain systems.</rdfs:comment>
+</owl:Class>
+
+
+<!-- OWL Subclass Definitions of ManufacturingProcess -->
+<!-- OWL Subclass Definition - WeldingProcess -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#WeldingProcess">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ManufacturingProcess"/>
+    <rdfs:label>Welding Process</rdfs:label>
+    <rdfs:comment>The class of all welding processes.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Subclass Definition - AssemblyProcess -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#AssemblyProcess">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ManufacturingProcess"/>
+    <rdfs:label>Assembly Process</rdfs:label>
+    <rdfs:comment>The class of all assembly processes.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Subclass Definition - SurfaceTreatmentProcess -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#SurfaceTreatmentProcess">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ManufacturingProcess"/>
+    <rdfs:label>Surface Treatment Process</rdfs:label>
+    <rdfs:comment>The class of all surface treatment processes.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Subclass Definition - MachiningProcess -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#MachiningProcess">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ManufacturingProcess"/>
+    <rdfs:label>Machining Process</rdfs:label>
+    <rdfs:comment>The class of all machining processes.</rdfs:comment>
+</owl:Class>
+
+
+<!-- OWL Subclass Definitions of QAProcedure -->
+<!-- OWL Subclass Definitions of DefectDetection -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#DefectDetection">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#QAProcedure"/>
+    <rdfs:label>Defect Detection</rdfs:label>
+    <rdfs:comment>The class of all defect detection procedures.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Subclass Definitions of PerformanceTesting -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#PerformanceTesting">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#QAProcedure"/>
+    <rdfs:label>Performance Testing</rdfs:label>
+    <rdfs:comment>The class of all performance testing procedures.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Subclass Definitions of CertificationAudit -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#CertificationAudit">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#QAProcedure"/>
+    <rdfs:label>Certification Audit</rdfs:label>
+    <rdfs:comment>The class of all certification audit procedures.</rdfs:comment>
+</owl:Class>
+
+
+<!-- OWL Subclass Definitions of ComplianceRegulation -->
+<!-- OWL Subclass Definitions of QualityManagementStandard -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#QualityManagementStandard">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ComplianceRegulation"/>
+    <rdfs:label>Quality Management Standard</rdfs:label>
+    <rdfs:comment>The class of all quality management standards.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Subclass Definitions of ChemicalRegulation -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#ChemicalRegulation">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ComplianceRegulation"/>
+    <rdfs:label>Chemical Regulation</rdfs:label>
+    <rdfs:comment>The class of all chemical regulations.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Subclass Definitions of SafetyStandard -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#SafetyStandard">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ComplianceRegulation"/>
+    <rdfs:label>Safety Standard</rdfs:label>
+    <rdfs:comment>The class of all safety standards.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Subclass Definitions of SoftwareProcessStandard -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#SoftwareProcessStandard">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ComplianceRegulation"/>
+    <rdfs:label>Software Process Standard</rdfs:label>
+    <rdfs:comment>The class of all software process standards.</rdfs:comment>
+</owl:Class>
+
+
+<!-- OWL Subclass Definitions of SecurityAndMaintenance -->
+<!-- OWL Subclass Definitions of MaintenanceSchedule -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#MaintenanceSchedule">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#SecurityAndMaintenance"/>
+    <rdfs:label>Maintenance Schedule</rdfs:label>
+    <rdfs:comment>The class of all maintenance schedules.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Subclass Definitions of CybersecurityControl -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#CybersecurityControl">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#SecurityAndMaintenance"/>
+    <rdfs:label>Cybersecurity Control</rdfs:label>
+    <rdfs:comment>The class of all cybersecurity controls.</rdfs:comment>
+</owl:Class>
+
+<!-- OWL Subclass Definitions of PartReplacementPolicy -->
+<owl:Class rdf:about="http://www.rgu.ac.uk/ontologies/automotive#PartReplacementPolicy">
+    <rdfs:subClassOf rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#SecurityAndMaintenance"/>
+    <rdfs:label>Part Replacement Policy</rdfs:label>
+    <rdfs:comment>The class of all part replacement policies.</rdfs:comment>
+</owl:Class>
+
+
+
+
+<!-- RDF Instances -->
+
+
+<!-- Vehicle Component Individuals -->
+
+<!-- Engine Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#V8Engine">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#Engine"/>
+    <rdfs:label>V8 Engine</rdfs:label>
+    <rdfs:comment>An internal combustion engine with eight cylinders configured in a V shape.</rdfs:comment>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#ElectricMotorDrive">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#Engine"/>
+    <rdfs:label>Electric Motor Drive</rdfs:label>
+    <rdfs:comment>An electric motor used in hybrid and electric vehicles for propulsion.</rdfs:comment>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#DieselEngine">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#Engine"/>
+    <rdfs:label>Diesel Engine</rdfs:label>
+    <rdfs:comment>A compression ignition engine that runs on diesel fuel.</rdfs:comment>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#HybridEngine">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#Engine"/>
+    <rdfs:label>Hybrid Engine</rdfs:label>
+    <rdfs:comment>A powertrain combining an internal combustion engine with an electric motor.</rdfs:comment>
+</rdf:Description>
+
+<!-- Braking System Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#ABSBrakeSystem">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#BrakingSystem"/>
+    <rdfs:label>ABS Brake System</rdfs:label>
+    <rdfs:comment>Anti-lock braking system preventing wheel lock during emergency braking.</rdfs:comment>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#DiscBrakeUnit">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#BrakingSystem"/>
+    <rdfs:label>Disc Brake Unit</rdfs:label>
+    <rdfs:comment>A disc-based braking mechanism providing consistent stopping force.</rdfs:comment>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#DrumBrakeUnit">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#BrakingSystem"/>
+    <rdfs:label>Drum Brake Unit</rdfs:label>
+    <rdfs:comment>A drum-based braking system commonly used on rear axles.</rdfs:comment>
+</rdf:Description>
+
+<!-- Electrical Unit Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#ECUModule">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ElectricalUnit"/>
+    <rdfs:label>ECU Module</rdfs:label>
+    <rdfs:comment>Electronic Control Unit managing and coordinating vehicle subsystems.</rdfs:comment>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#BatteryManagementSystem">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ElectricalUnit"/>
+    <rdfs:label>Battery Management System</rdfs:label>
+    <rdfs:comment>System managing state-of-charge and health of EV battery packs.</rdfs:comment>
+</rdf:Description>
+
+<!-- Suspension System Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#MacPhersonStrut">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#SuspensionSystem"/>
+    <rdfs:label>MacPherson Strut</rdfs:label>
+    <rdfs:comment>A common coil-spring suspension system widely used in modern vehicles.</rdfs:comment>
+</rdf:Description>
+
+<!-- Drivetrain System Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#AllWheelDrivetrain">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#DrivetrainSystem"/>
+    <rdfs:label>All Wheel Drivetrain</rdfs:label>
+    <rdfs:comment>A drivetrain delivering power to all four wheels simultaneously.</rdfs:comment>
+</rdf:Description>
+
+
+<!-- Manufacturing Process Individuals -->
+
+<!-- Welding Process Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#SpotWelding">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#WeldingProcess"/>
+    <rdfs:label>Spot Welding</rdfs:label>
+    <rdfs:comment>A resistance welding method used to join sheet metal in vehicle body production.</rdfs:comment>
+    <automotive:produces rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ABSBrakeSystem"/>
+    <automotive:mustComplyWith rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#IATF16949"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#LaserWelding">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#WeldingProcess"/>
+    <rdfs:label>Laser Welding</rdfs:label>
+    <rdfs:comment>High-precision welding using a laser beam used in EV battery and body assembly.</rdfs:comment>
+    <automotive:produces rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ECUModule"/>
+</rdf:Description>
+
+<!-- Assembly Process Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#RoboticBodyAssembly">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#AssemblyProcess"/>
+    <rdfs:label>Robotic Body Assembly</rdfs:label>
+    <rdfs:comment>Automated robotic assembly of vehicle body panels and structural components.</rdfs:comment>
+    <automotive:produces rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#MacPhersonStrut"/>
+    <automotive:mustComplyWith rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#IATF16949"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#EngineAssemblyLine">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#AssemblyProcess"/>
+    <rdfs:label>Engine Assembly Line</rdfs:label>
+    <rdfs:comment>Sequential assembly of engine components on a production line.</rdfs:comment>
+    <automotive:produces rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#V8Engine"/>
+</rdf:Description>
+
+<!-- Surface Treatment Process Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#PrimerCoating">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#SurfaceTreatmentProcess"/>
+    <rdfs:label>Primer Coating</rdfs:label>
+    <rdfs:comment>Application of a primer layer to vehicle body panels before painting.</rdfs:comment>
+    <automotive:mustComplyWith rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#REACH_Regulation"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#ElectrophoreticalPainting">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#SurfaceTreatmentProcess"/>
+    <rdfs:label>Electrophoretical Painting</rdfs:label>
+    <rdfs:comment>An electrocoating process providing corrosion protection on vehicle bodies.</rdfs:comment>
+</rdf:Description>
+
+<!-- Machining Process Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#CNCMachining">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#MachiningProcess"/>
+    <rdfs:label>CNC Machining</rdfs:label>
+    <rdfs:comment>Computer-controlled precision machining of engine and drivetrain components.</rdfs:comment>
+    <automotive:produces rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#DieselEngine"/>
+    <automotive:mustComplyWith rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#IATF16949"/>
+</rdf:Description>
+
+
+<!-- QA Procedure Individuals -->
+
+<!-- Defect Detection Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#CNNVisualInspection">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#DefectDetection"/>
+    <rdfs:label>CNN Visual Inspection</rdfs:label>
+    <rdfs:comment>AI-driven convolutional neural network inspection for detecting surface defects in manufactured components.</rdfs:comment>
+    <automotive:tests rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ECUModule"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#ZeroDefectCheck">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#DefectDetection"/>
+    <rdfs:label>Zero Defect Check</rdfs:label>
+    <rdfs:comment>A quality approach targeting elimination of defects at the point of production.</rdfs:comment>
+    <automotive:tests rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#V8Engine"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#UltrasonicInspection">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#DefectDetection"/>
+    <rdfs:label>Ultrasonic Inspection</rdfs:label>
+    <rdfs:comment>Non-destructive ultrasonic testing used to detect internal defects in brake and suspension components.</rdfs:comment>
+    <automotive:tests rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#DiscBrakeUnit"/>
+</rdf:Description>
+
+<!-- Performance Testing Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#BrakePerformanceTest">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#PerformanceTesting"/>
+    <rdfs:label>Brake Performance Test</rdfs:label>
+    <rdfs:comment>Standardised test evaluating braking force, stopping distance and ABS performance.</rdfs:comment>
+    <automotive:tests rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ABSBrakeSystem"/>
+    <automotive:mustComplyWith rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ISO26262"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#EngineLoadTest">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#PerformanceTesting"/>
+    <rdfs:label>Engine Load Test</rdfs:label>
+    <rdfs:comment>A dynamometer-based test evaluating engine performance under full load conditions.</rdfs:comment>
+    <automotive:tests rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#DieselEngine"/>
+</rdf:Description>
+
+<!-- Certification Audit Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#IATF_FlyingAudit">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#CertificationAudit"/>
+    <rdfs:label>IATF Flying Audit</rdfs:label>
+    <rdfs:comment>Unannounced audit conducted by IATF recognised bodies to verify ongoing compliance with IATF 16949.</rdfs:comment>
+    <automotive:mustComplyWith rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#IATF16949"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#GP12EarlyProductionAudit">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#CertificationAudit"/>
+    <rdfs:label>GP12 Early Production Audit</rdfs:label>
+    <rdfs:comment>An early production containment audit verifying quality at the start of new model production.</rdfs:comment>
+    <automotive:mustComplyWith rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ISO9001"/>
+</rdf:Description>
+
+
+<!-- Compliance Regulation Individuals -->
+
+<!-- Quality Management Standard Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#IATF16949">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#QualityManagementStandard"/>
+    <rdfs:label>IATF 16949</rdfs:label>
+    <rdfs:comment>International quality management system standard for the automotive sector replacing ISO/TS 16949.</rdfs:comment>
+    <automotive:governs rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#SpotWelding"/>
+    <automotive:governs rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#RoboticBodyAssembly"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#ISO9001">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#QualityManagementStandard"/>
+    <rdfs:label>ISO 9001</rdfs:label>
+    <rdfs:comment>The foundational international quality management system standard underpinning IATF 16949.</rdfs:comment>
+    <automotive:governs rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#EngineAssemblyLine"/>
+</rdf:Description>
+
+<!-- Chemical Regulation Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#REACH_Regulation">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ChemicalRegulation"/>
+    <rdfs:label>REACH Regulation</rdfs:label>
+    <rdfs:comment>EU regulation on Registration Evaluation Authorisation and Restriction of Chemicals in automotive supply chains.</rdfs:comment>
+    <automotive:governs rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#PrimerCoating"/>
+</rdf:Description>
+
+<!-- Safety Standard Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#ISO26262">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#SafetyStandard"/>
+    <rdfs:label>ISO 26262</rdfs:label>
+    <rdfs:comment>Functional safety standard for road vehicles covering hardware and software safety requirements.</rdfs:comment>
+    <automotive:governs rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#BrakePerformanceTest"/>
+</rdf:Description>
+
+<!-- Software Process Standard Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#AutomotiveSPICE">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#SoftwareProcessStandard"/>
+    <rdfs:label>Automotive SPICE</rdfs:label>
+    <rdfs:comment>Software process assessment framework for automotive ECU software development.</rdfs:comment>
+    <automotive:governs rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#EngineAssemblyLine"/>
+</rdf:Description>
+
+
+<!-- Security And Maintenance Individuals -->
+
+<!-- Maintenance Schedule Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#OilChangeSchedule">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#MaintenanceSchedule"/>
+    <rdfs:label>Oil Change Schedule</rdfs:label>
+    <rdfs:comment>Routine engine oil replacement schedule based on mileage or time intervals.</rdfs:comment>
+    <automotive:appliesTo rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#V8Engine"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#FleetMaintenanceOptimisation">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#MaintenanceSchedule"/>
+    <rdfs:label>Fleet Maintenance Optimisation</rdfs:label>
+    <rdfs:comment>Simulation-based optimisation of maintenance schedules across a vehicle fleet to minimise downtime.</rdfs:comment>
+    <automotive:appliesTo rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#AllWheelDrivetrain"/>
+</rdf:Description>
+
+<!-- Part Replacement Policy Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#BrakePadReplacement">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#PartReplacementPolicy"/>
+    <rdfs:label>Brake Pad Replacement</rdfs:label>
+    <rdfs:comment>Policy defining replacement intervals for brake pads based on wear thresholds.</rdfs:comment>
+    <automotive:appliesTo rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ABSBrakeSystem"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#ECUFirmwareUpdate">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#PartReplacementPolicy"/>
+    <rdfs:label>ECU Firmware Update</rdfs:label>
+    <rdfs:comment>Scheduled over-the-air or workshop-based firmware update policy for vehicle ECUs.</rdfs:comment>
+    <automotive:appliesTo rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ECUModule"/>
+</rdf:Description>
+
+<!-- Cybersecurity Control Individuals -->
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#ISOSAE21434_Control">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#CybersecurityControl"/>
+    <rdfs:label>ISO SAE 21434 Control</rdfs:label>
+    <rdfs:comment>Cybersecurity lifecycle control based on ISO/SAE 21434 covering threat modelling and ECU authentication.</rdfs:comment>
+    <automotive:appliesTo rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ECUModule"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.rgu.ac.uk/ontologies/automotive#UNR155_Compliance">
+    <rdf:type rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#CybersecurityControl"/>
+    <rdfs:label>UN R155 Compliance</rdfs:label>
+    <rdfs:comment>UN Regulation R155 mandating cybersecurity management systems for connected vehicles.</rdfs:comment>
+    <automotive:appliesTo rdf:resource="http://www.rgu.ac.uk/ontologies/automotive#ECUModule"/>
+</rdf:Description>
+
+
+</rdf:RDF>
