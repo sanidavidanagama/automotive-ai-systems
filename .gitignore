@@ -21,7 +21,6 @@ wheels/
 *.log
 *.tmp
 
-*.csv
 *.json
 *.xlsx
 *.db
