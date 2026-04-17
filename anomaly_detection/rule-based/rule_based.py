@@ -1,15 +1,13 @@
 import pandas as pd
 import time
 
-# ==========================================
-# Rule-Based AMT Anomaly Detection System
-# ==========================================
-# Uses threshold-based expert rules to detect
-# anomaly severity and recommend correction actions.
+# ========== Rule-Based AMT Anomaly Detection System ==========
+"""
+Uses threshold-based expert rules to detect
+anomaly severity and recommend correction actions.
+"""
 
-# ==========================================
-# Threshold Constants
-# ==========================================
+# ========== Thresholds Constraints ==========
 
 # Severity thresholds
 DELAY_MODERATE     = 110   # ms
@@ -22,9 +20,7 @@ RPM_MODERATE       = 90    # rpm diff
 RPM_SEVERE         = 160   # rpm diff
 
 
-# ==========================================
-# Rule-Based Detection Function
-# ==========================================
+# ========== Rule-Based Detection Function ==========
 
 def detect_severity(delay_ms, clutch_temp_c, torque_var_pct, rpm_diff):
     """
@@ -88,9 +84,7 @@ def rule_based_system(delay_ms, clutch_temp_c, torque_var_pct, rpm_diff):
     return severity, action
 
 
-# ==========================================
-# Evaluate on Dataset
-# ==========================================
+# ========== Evaluation on Dataset ==========
 
 def evaluate(df):
     """
@@ -171,9 +165,7 @@ def print_metrics(results_df, inference_times):
     }
 
 
-# ==========================================
-# Main
-# ==========================================
+# ========== Main ==========
 
 def main():
     # Load dataset
