@@ -225,6 +225,13 @@ def manhattan_distance(node, goal):
     gx, gy = get_coordinates(goal)
     return abs(nx - gx) + abs(ny - gy)
 
+def octile_distance(node, goal):
+    nx, ny = get_coordinates(node)
+    gx, gy = get_coordinates(goal)
+    dx = abs(nx - gx)
+    dy = abs(ny - gy)
+    return max(dx, dy) + (math.sqrt(2) - 1) * min(dx, dy)
+
 # Task 4 - Best First Search implementation
 
 def best_first_search(start, goal, barriers, heuristic=chebyshev_distance):
@@ -339,9 +346,9 @@ def run_task6():
     Best First Search uses the distance measure as its heuristic.
     """
     heuristics = {
-        "Chebyshev": chebyshev_distance,
         "Euclidean": euclidean_distance,
-        "Manhattan": manhattan_distance
+        "Manhattan": manhattan_distance,
+        "Octile"   : octile_distance
     }
 
     print(f"\n{'='*50}")
